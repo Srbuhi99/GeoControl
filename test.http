@@ -1,0 +1,93 @@
+### Variables
+@baseUrl = http://localhost:5000/api/v1
+@adminToken =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InJvb3QiLCJ0eXBlIjoiYWRtaW4iLCJwYXNzd29yZCI6InJvb3RwYXNzd29yZCIsImlhdCI6MTc0Njc5NjUwMSwiZXhwIjoxNzQ2ODgyOTAxfQ.XvQF0O4ZRb4KR9Rb0O8ekMS2WDiw8O8dwi6flf1VdLk
+@operatorToken = your_operator_token_here
+@viewerToken = your_viewer_token_here
+
+### Authentication - Get Token
+POST {{baseUrl}}/auth
+Content-Type: application/json
+
+{
+    "username": "hooman",
+    "password": "hooman"
+}
+
+### 1. List All Networks
+GET {{baseUrl}}/networks
+Authorization: Bearer {{adminToken}}
+
+### 2. Create Network (Admin/Operator only)
+POST {{baseUrl}}/networks
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+    "code": "NET02",
+    "name": "Alp Monitor",
+    "description": "Alpine Weather Monitoring Network"
+}
+
+### 3. Get Network by Code
+GET {{baseUrl}}/networks/NET01
+Authorization: Bearer {{adminToken}}
+
+### 4. Update Network (Admin/Operator only)
+PATCH {{baseUrl}}/networks/NET01
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+    "name": "Updated Alp Monitor",
+    "description": "Updated Alpine Weather Monitoring Network"
+}
+
+### 5. Delete Network (Admin/Operator only)
+DELETE {{baseUrl}}/networks/NET01
+Authorization: Bearer {{adminToken}}
+
+### Test Cases for Different User Roles
+
+### List Networks as Operator
+GET {{baseUrl}}/networks
+Authorization: Bearer {{operatorToken}}
+
+### List Networks as Viewer
+GET {{baseUrl}}/networks
+Authorization: Bearer {{viewerToken}}
+
+### Create Network as Operator
+POST {{baseUrl}}/networks
+Authorization: Bearer {{operatorToken}}
+Content-Type: application/json
+
+{
+    "code": "NET02",
+    "name": "City Monitor",
+    "description": "City Weather Monitoring Network"
+}
+
+### Create Network as Viewer (Should Fail)
+POST {{baseUrl}}/networks
+Authorization: Bearer {{viewerToken}}
+Content-Type: application/json
+
+{
+    "code": "NET03",
+    "name": "Test Network",
+    "description": "Test Network Description"
+}
+
+### Update Network as Operator
+PATCH {{baseUrl}}/networks/NET02
+Authorization: Bearer {{operatorToken}}
+Content-Type: application/json
+
+{
+    "name": "Updated City Monitor",
+    "description": "Updated City Weather Monitoring Network"
+}
+
+### Delete Network as Operator
+DELETE {{baseUrl}}/networks/NET02
+Authorization: Bearer {{operatorToken}} 

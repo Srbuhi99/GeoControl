@@ -1,0 +1,34 @@
+# Dependencies
+node_modules
+typings
+
+# Build artifacts
+dist
+coverage
+*.tsbuildinfo
+
+# Database / local data
+data
+database.sqlite
+*.sqlite
+*.db
+
+# Logs
+logs
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Environment
+.env
+.env.local
+.env.production
+
+# OpenAPI
+openapitools.json
+
+# Web
+wwwroot/*.js
